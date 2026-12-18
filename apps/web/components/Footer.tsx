@@ -40,7 +40,7 @@ export default function Footer() {
             <h3 className="text-white font-bold text-lg mb-4">اتصل بنا</h3>
             <ul className="space-y-2 text-sm">
               <li>📧 Email: support@pmcosmetics.com</li>
-              <li>📱 WhatsApp: <a href="https://wa.me/c/201055655649" className="text-purple-400">اتصل بنا</a></li>
+              <li>📱 WhatsApp: <a href="https://wa.me/201277981581" className="text-purple-400">اتصل بنا</a></li>
             </ul>
           </div>
         </div>
