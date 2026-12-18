@@ -1,1 +1,202 @@
-# 📚 دليل الإعداد - PM.Cosmetics\n\n## المتطلبات الأساسية\n\n- **Node.js** 18+ و **npm** أو **yarn**\n- **PostgreSQL** 14+\n- **Redis** 7+\n- **Docker** و **Docker Compose** (اختياري)\n- **Git**\n\n## 🚀 خطوات الإعداد\n\n### 1️⃣ استنساخ المشروع\n\n```bash\ngit clone https://github.com/shukrypeter79-max/pmcosmetics.git\ncd pmcosmetics\n```\n\n### 2️⃣ تثبيت المتعلقات\n\n```bash\n# تثبيت جميع المتعلقات (workspaces)\nnpm install\n```\n\n### 3️⃣ إعداد متغيرات البيئة\n\n```bash\n# نسخ ملف البيئة النموذجي\ncp .env.example .env.local\n\n# ملء البيانات:\nDATABASE_URL=\"postgresql://pmcosmetics:pmcosmetics123@localhost:5432/pmcosmetics\"\nJWT_SECRET=\"your_super_secret_key_here\"\nAPI_PORT=3001\nNEXT_PUBLIC_API_URL=http://localhost:3001\nSTRIPE_PUBLIC_KEY=\"pk_test_...\"\nSTRIPE_SECRET_KEY=\"sk_test_...\"\n```\n\n### 4️⃣ تشغيل قاعدة البيانات و Redis\n\n#### خيار أ: استخدام Docker\n\n```bash\ndocker-compose up -d\n```\n\nهذا سيشغل:\n- **PostgreSQL** على `localhost:5432`\n- **Redis** على `localhost:6379`\n\n#### خيار ب: التثبيت اليدوي\n\n```bash\n# macOS\nbrew install postgresql redis\nbrew services start postgresql\nbrew services start redis\n\n# Linux\nsudo apt-get install postgresql redis-server\nsudo systemctl start postgresql\nsudo systemctl start redis-server\n```\n\n### 5️⃣ إعداد قاعدة البيانات\n\n```bash\n# الانتقال إلى مجلد قاعدة البيانات\ncd packages/database\n\n# تثبيت Prisma CLI\nnpm install -g prisma\n\n# دفع الـ schema إلى قاعدة البيانات\nnpm run push\n\n# أو تشغيل migrations\nnpm run migrate\n\n# توليد Prisma Client\nnpm run generate\n```\n\n### 6️⃣ تشغيل خوادم التطوير\n\n```bash\n# من جذر المشروع\nnpm run dev\n```\n\nسيشغل تلقائياً:\n- ✅ **Backend API** على http://localhost:3001\n- ✅ **Frontend Web** على http://localhost:3000\n\n### 7️⃣ تشغيل تطبيق الموايال (اختياري)\n\n```bash\ncd apps/mobile\nnpm install\n\n# iOS\nnpm run ios\n\n# Android\nnpm run android\n\n# Web\nnpm run web\n```\n\n## 🌐 الوصول إلى التطبيقات\n\n| التطبيق | الرابط | الوصف |\n|---------|--------|-------|\n| 🛍️ **المتجر** | http://localhost:3000 | واجهة العميل |\n| 🔌 **API** | http://localhost:3001 | خادم التطبيق |\n| 📊 **Prisma Studio** | http://localhost:5555 | إدارة قاعدة البيانات |\n\n## 📱 تسجيل حساب تجريبي\n\n1. اذهب إلى http://localhost:3000/register\n2. ملء بيانات التسجيل\n3. اضغط \"إنشاء حساب\"\n4. سيتم تحويلك تلقائياً إلى صفحة الدخول\n\n## 🧪 الاختبار\n\n```bash\n# تشغيل الاختبارات\nnpm run test\n\n# التحقق من الأخطاء\nnpm run lint\n\n# تنسيق الكود\nnpm run format\n```\n\n## 🔄 أوامر مفيدة\n\n```bash\n# عرض قاعدة البيانات بصرياً\nnpm run db:studio\n\n# إعادة تعيين قاعدة البيانات\ncd packages/database && npx prisma db push --force-reset\n\n# بناء جميع التطبيقات\nnpm run build\n\n# تنظيف المتعلقات\nrm -rf node_modules && npm install\n```\n\n## 🐛 استكشاف الأخطاء\n\n### خطأ: قاعدة البيانات غير متصلة\n\n```bash\n# تحقق من اتصال PostgreSQL\npsql -U pmcosmetics -d pmcosmetics\n\n# أعد تشغيل Docker\ndocker-compose restart postgres\n```\n\n### خطأ: المنفذ قيد الاستخدام\n\n```bash\n# أوجد العملية التي تستخدم المنفذ\nlsof -i :3001\n\n# أوقفها\nkill -9 <PID>\n```\n\n### خطأ: Prisma Client غير محدث\n\n```bash\ncd packages/database\nnpm run generate\n```\n\n## 📖 مراجع إضافية\n\n- [Next.js Documentation](https://nextjs.org/docs)\n- [Express.js Guide](https://expressjs.com/)\n- [Prisma Documentation](https://www.prisma.io/docs/)\n- [React Native Docs](https://reactnative.dev/)\n\n## 🔔 الحصول على المساعدة\n\n- 📧 البريد الإلكتروني: support@pmcosmetics.com\n- 💬 WhatsApp: https://wa.me/c/201055655649\n- 📋 Issues: GitHub Issues\n\n---\n\n**آخر تحديث**: 2026-08-11\n
+# 📚 دليل الإعداد - PM.Cosmetics
+
+## المتطلبات الأساسية
+
+- **Node.js** 18+ و **npm** أو **yarn**
+- **PostgreSQL** 14+
+- **Redis** 7+
+- **Docker** و **Docker Compose** (اختياري)
+- **Git**
+
+## 🚀 خطوات الإعداد
+
+### 1️⃣ استنساخ المشروع
+
+```bash
+git clone https://github.com/shukrypeter79-max/pmcosmetics.git
+cd pmcosmetics
+```
+
+### 2️⃣ تثبيت المتعلقات
+
+```bash
+# تثبيت جميع المتعلقات (workspaces)
+npm install
+```
+
+### 3️⃣ إعداد متغيرات البيئة
+
+```bash
+# نسخ ملف البيئة النموذجي
+cp .env.example .env.local
+
+# ملء البيانات:
+DATABASE_URL=\"postgresql://pmcosmetics:pmcosmetics123@localhost:5432/pmcosmetics\"
+JWT_SECRET=\"your_super_secret_key_here\"
+API_PORT=3001
+NEXT_PUBLIC_API_URL=http://localhost:3001
+STRIPE_PUBLIC_KEY=\"pk_test_...\"
+STRIPE_SECRET_KEY=\"sk_test_...\"
+```
+
+### 4️⃣ تشغيل قاعدة البيانات و Redis
+
+#### خيار أ: استخدام Docker
+
+```bash
+docker-compose up -d
+```
+
+هذا سيشغل:
+- **PostgreSQL** على `localhost:5432`
+- **Redis** على `localhost:6379`
+
+#### خيار ب: التثبيت اليدوي
+
+```bash
+# macOS
+brew install postgresql redis
+brew services start postgresql
+brew services start redis
+
+# Linux
+sudo apt-get install postgresql redis-server
+sudo systemctl start postgresql
+sudo systemctl start redis-server
+```
+
+### 5️⃣ إعداد قاعدة البيانات
+
+```bash
+# الانتقال إلى مجلد قاعدة البيانات
+cd packages/database
+
+# تثبيت Prisma CLI
+npm install -g prisma
+
+# دفع الـ schema إلى قاعدة البيانات
+npm run push
+
+# أو تشغيل migrations
+npm run migrate
+
+# توليد Prisma Client
+npm run generate
+```
+
+### 6️⃣ تشغيل خوادم التطوير
+
+```bash
+# من جذر المشروع
+npm run dev
+```
+
+سيشغل تلقائياً:
+- ✅ **Backend API** على http://localhost:3001
+- ✅ **Frontend Web** على http://localhost:3000
+
+### 7️⃣ تشغيل تطبيق الموايال (اختياري)
+
+```bash
+cd apps/mobile
+npm install
+
+# iOS
+npm run ios
+
+# Android
+npm run android
+
+# Web
+npm run web
+```
+
+## 🌐 الوصول إلى التطبيقات
+
+| التطبيق | الرابط | الوصف |
+|---------|--------|-------|
+| 🛍️ **المتجر** | http://localhost:3000 | واجهة العميل |
+| 🔌 **API** | http://localhost:3001 | خادم التطبيق |
+| 📊 **Prisma Studio** | http://localhost:5555 | إدارة قاعدة البيانات |
+
+## 📱 تسجيل حساب تجريبي
+
+1. اذهب إلى http://localhost:3000/register
+2. ملء بيانات التسجيل
+3. اضغط \"إنشاء حساب\"
+4. سيتم تحويلك تلقائياً إلى صفحة الدخول
+
+## 🧪 الاختبار
+
+```bash
+# تشغيل الاختبارات
+npm run test
+
+# التحقق من الأخطاء
+npm run lint
+
+# تنسيق الكود
+npm run format
+```
+
+## 🔄 أوامر مفيدة
+
+```bash
+# عرض قاعدة البيانات بصرياً
+npm run db:studio
+
+# إعادة تعيين قاعدة البيانات
+cd packages/database && npx prisma db push --force-reset
+
+# بناء جميع التطبيقات
+npm run build
+
+# تنظيف المتعلقات
+rm -rf node_modules && npm install
+```
+
+## 🐛 استكشاف الأخطاء
+
+### خطأ: قاعدة البيانات غير متصلة
+
+```bash
+# تحقق من اتصال PostgreSQL
+psql -U pmcosmetics -d pmcosmetics
+
+# أعد تشغيل Docker
+docker-compose restart postgres
+```
+
+### خطأ: المنفذ قيد الاستخدام
+
+```bash
+# أوجد العملية التي تستخدم المنفذ
+lsof -i :3001
+
+# أوقفها
+kill -9 <PID>
+```
+
+### خطأ: Prisma Client غير محدث
+
+```bash
+cd packages/database
+npm run generate
+```
+
+## 📖 مراجع إضافية
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Express.js Guide](https://expressjs.com/)
+- [Prisma Documentation](https://www.prisma.io/docs/)
+- [React Native Docs](https://reactnative.dev/)
+
+## 🔔 الحصول على المساعدة
+
+- 📧 البريد الإلكتروني: support@pmcosmetics.com
+- 💬 WhatsApp: https://wa.me/201277981581
+- 📋 Issues: GitHub Issues
+
+---
+
+**آخر تحديث**: 2026-08-11
